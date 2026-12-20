@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="hr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vera Oli — Osobna Natalna Karta &amp; PDF Čitanja</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        indigoDeep: {
+                            950: '#040615',
+                            900: '#0A0E27',
+                            800: '#1B2A5A',
+                            700: '#243775',
+                        },
+                        pearlText: '#F4F1EA',
+                        goldLeaf: {
+                            200: '#FEF3C7',
+                            300: '#FDE68A',
+                            400: '#FBBF24',
+                            500: '#D4AF37',
+                            600: '#B08A1E',
+                            700: '#8A6B15',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Glavna pozadina i tipografija */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: #0A0E27;
+            color: #F4F1EA;
+            overflow-x: hidden;
+        }
+
+        /* Trajni fiksni sloj za pozadinsku sliku */
+        #bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-color: #0A0E27;
+            background-image: url('vera-oli-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            pointer-events: none;
+        }
+
+        /* Blagi tamnoplavi prekrivni sloj */
+        #bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: rgba(10, 14, 39, 0.35);
+            pointer-events: none;
+        }
+
+        /* Ukrasni fiksni okvir oko ruba ekrana */
+        #ornate-frame {
+            position: fixed;
+            inset: 8px;
+            z-index: 40;
+            border: 1.5px solid rgba(212, 175, 55, 0.82);
+            box-shadow: inset 0 0 0 4px rgba(10, 14, 39, 0.88), inset 0 0 0 5px rgba(212, 175, 55, 0.45);
+            border-radius: 6px;
+            pointer-events: none;
+        }
+        #ornate-frame .frame-label {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0A0E27;
+            padding: 0 14px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #D4AF37;
+            white-space: nowrap;
+        }
+        #ornate-frame .frame-label-top { top: -8px; }
+        #ornate-frame .frame-label-bottom { bottom: -8px; }
+        #ornate-frame .corner-dot {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border: 1.5px solid #D4AF37;
+            background: #0A0E27;
+            transform: rotate(45deg);
+        }
+        #ornate-frame .corner-tl { top: -5px; left: -5px; }
+        #ornate-frame .corner-tr { top: -5px; right: -5px; }
+        #ornate-frame .corner-bl { bottom: -5px; left: -5px; }
+        #ornate-frame .corner-br { bottom: -5px; right: -5px; }
+
+        /* Bočni frosted-glass izbornik */
+        #sidebar {
+            background: rgba(10, 14, 39, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-right: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Centralna frosted-glass kartica */
+        .hero-card {
+            background: rgba(10, 14, 39, 0.62);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #D4AF37;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 32px rgba(212, 175, 55, 0.16);
+        }
+
+        .glass-card {
+            background: rgba(10, 14, 39, 0.68);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.52);
+        }
+
+        .text-gold-foil {
+            background: linear-gradient(135deg, #FEF3C7 0%, #D4AF37 45%, #FBBF24 72%, #8A6B15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #8A6B15 0%, #D4AF37 50%, #FDE68A 100%);
+            color: #040615;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.22s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(212, 175, 55, 0.5);
+            filter: brightness(1.06);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.85) sepia(0.5) saturate(2) hue-rotate(8deg);
+            cursor: pointer;
+        }
+
+        /* 3D okretanje Tarot karata */
+        .tarot-card {
+            perspective: 1000px;
+            width: 150px;
+            height: 245px;
+            cursor: pointer;
+        }
+        .tarot-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .tarot-card.flipped .tarot-inner {
+            transform: rotateY(180deg);
+        }
+        .tarot-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .tarot-back {
+            background: linear-gradient(145deg, #080C26 0%, #1B2A5A 52%, #080C26 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.78);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(212, 175, 55, 0.16);
+        }
+        .tarot-front {
+            transform: rotateY(180deg);
+            background: linear-gradient(165deg, #101742 0%, #0A0E27 100%);
+            border: 1.5px solid rgba(253, 230, 138, 0.85);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(4, 6, 21, 0.75); }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 999px; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Trajna pozadinska slika i tamnoplavi sloj -->
+    <div id="bg-layer" aria-hidden="true"></div>
+    <div id="bg-overlay" aria-hidden="true"></div>
+
+    <!-- Ukrasni zlatno-indigo okvir oko ekrana -->
+    <div id="ornate-frame" aria-hidden="true">
+        <span class="frame-label frame-label-top">✦ Vera Oli ✦</span>
+        <span class="frame-label frame-label-bottom">✦ Vera Oli ✦</span>
+        <span class="corner-dot corner-tl"></span>
+        <span class="corner-dot corner-tr"></span>
+        <span class="corner-dot corner-bl"></span>
+        <span class="corner-dot corner-br"></span>
+    </div>
+
+    <!-- Mobilni hamburger gumb -->
+    <button type="button" id="mobileMenuBtn" aria-label="Menu" class="lg:hidden fixed top-5 left-5 z-50 w-11 h-11 rounded-full glass-card flex items-center justify-center text-goldLeaf-400 hover:text-goldLeaf-200 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+    </button>
+
+    <!-- Mobilna tamna pozadina iza ladice -->
+    <div id="sidebarBackdrop" class="hidden lg:hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-xs"></div>
+
+    <!-- Lijeva bočna navigacija (Sidebar) -->
+    <aside id="sidebar" class="fixed top-0 bottom-0 left-0 z-50 w-72 p-5 pt-7 pb-7 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 overflow-y-auto">
+        <div class="space-y-5">
+            <!-- Zaglavlje sidebara s logotipom -->
+            <div class="relative flex flex-col items-center text-center border-b border-goldLeaf-500/25 pb-4">
+                <button type="button" id="closeSidebarBtn" class="lg:hidden absolute top-0 right-0 text-pearlText/70 hover:text-goldLeaf-300 text-2xl leading-none px-1">&times;</button>
+                <div class="w-16 h-16 rounded-full border border-goldLeaf-500/80 bg-indigoDeep-900 overflow-hidden flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.28)] mb-2.5">
+                    <img
+                        src="vera-oli-logo.png"
+                        alt="Vera Oli Logo"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <span class="hidden font-serif text-xl text-goldLeaf-400 font-bold">VO</span>
+                </div>
+                <div class="font-serif text-2xl font-bold tracking-[0.14em] text-gold-foil leading-none">VERA OLI</div>
+                <p id="uiSidebarTagline" class="text-[10px] text-pearlText/70 tracking-[0.16em] uppercase mt-1.5">Osobna čitanja &amp; PDF</p>
+            </div>
+
+            <!-- Jezični prekidač (HR / EN / SV) -->
+            <div class="flex items-center justify-center bg-indigoDeep-950/90 border border-goldLeaf-500/35 rounded-full p-0.5 text-[11px] font-semibold">
+                <button type="button" data-lang="hr" class="lang-btn flex-1 py-1.5 rounded-full transition-all bg-goldLeaf-500 text-indigoDeep-950">HR</button>
+                <button type="button" data-lang="en" class="lang-btn flex-1 py-1.5 rounded-full transition-all text-pearlText/80 hover:text-goldLeaf-300">EN</button>
+                <button type="button" data-lang="sv" class="lang-btn flex-1 py-1.5 rounded-full transition-all text-pearlText/80 hover:text-goldLeaf-300">SV</button>
+            </div>
+
+            <!-- Navigacijske kratice -->
+            <nav class="space-y-1.5" aria-label="Main Navigation">
+                <button type="button" data-view="home" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-goldLeaf-500/55 bg-goldLeaf-500/15 text-goldLeaf-200">
+                    <span class="text-goldLeaf-400 w-4 text-center">⌂</span>
+                    <span id="navHome">Početna</span>
+                </button>
+                <button type="button" data-view="natal" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-pearlText/85 hover:bg-indigoDeep-800/70 hover:text-goldLeaf-200">
+                    <span class="text-goldLeaf-400 w-4 text-center">☉</span>
+                    <span id="navNatal">Natalna karta</span>
+                </button>
+                <button type="button" data-view="synastry" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-pearlText/85 hover:bg-indigoDeep-800/70 hover:text-goldLeaf-200">
+                    <span class="text-goldLeaf-400 w-4 text-center">⚯</span>
+                    <span id="navSynastry">Astro sinastrija</span>
+                </button>
+                <button type="button" data-view="carto" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-pearlText/85 hover:bg-indigoDeep-800/70 hover:text-goldLeaf-200">
+                    <span class="text-goldLeaf-400 w-4 text-center">◎</span>
+                    <span id="navCarto">Astro kartografija</span>
+                </button>
+                <button type="button" data-view="tarot" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-pearlText/85 hover:bg-indigoDeep-800/70 hover:text-goldLeaf-200">
+                    <span class="text-goldLeaf-400 w-4 text-center">✦</span>
+                    <span id="navTarot">Tarot</span>
+                </button>
+                <button type="button" data-view="healing" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-pearlText/85 hover:bg-indigoDeep-800/70 hover:text-goldLeaf-200">
+                    <span class="text-goldLeaf-400 w-4 text-center">☽</span>
+                    <span id="navHealing">Healing &amp; Medium</span>
+                </button>
+            </nav>
+
+            <!-- Oznaka cijena u sidebaru -->
+            <div class="rounded-xl border border-goldLeaf-500/35 bg-indigoDeep-950/75 px-3.5 py-2.5 text-center">
+                <p id="uiSidebarPriceLabel" class="text-[10px] uppercase tracking-[0.18em] text-goldLeaf-300 mb-0.5">Cjenik</p>
+                <p id="uiSidebarPriceValue" class="text-xs font-medium text-pearlText">15 € karta · 30 € tumačenje</p>
+            </div>
+        </div>
+
+        <!-- Akcijski gumbi pri dnu sidebara -->
+        <div class="space-y-2 pt-4 mt-4 border-t border-goldLeaf-500/25">
+            <button type="button" id="openInquiryBtn" class="w-full btn-gold px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2">
+                <span>✉</span>
+                <span id="navInquiry">Pitaj Veru Oli</span>
+            </button>
+            <button type="button" id="openAuthBtn" class="w-full px-3.5 py-2 rounded-xl border border-goldLeaf-500/40 bg-indigoDeep-800/75 hover:bg-indigoDeep-700 text-pearlText text-xs font-medium transition-all">
+                <span id="navAuth">Prijava / Registracija</span>
+            </button>
+            <button type="button" data-view="admin" class="nav-btn w-full px-3.5 py-2 rounded-xl border border-goldLeaf-500/50 bg-goldLeaf-500/15 hover:bg-goldLeaf-500/25 text-goldLeaf-300 text-xs font-semibold transition-all text-center">
+                <span id="navAdmin">Admin Panel</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Glavni sadržaj -->
+    <main class="relative z-10 min-h-screen lg:pl-72 px-5 sm:px-8 pt-20 lg:pt-12 pb-16 flex flex-col justify-center">
+        <div class="w-full max-w-5xl mx-auto">
+
+            <!-- ========================================================== -->
+            <!-- 1. POČETNA / HOME                                          -->
+            <!-- ========================================================== -->
+            <section id="view-home" class="app-view fade-in">
+                <div class="hero-card rounded-2xl max-w-xl mx-auto text-center px-7 py-10 sm:px-12 sm:py-12">
+                    <div class="w-20 h-20 mx-auto mb-5 rounded-full border border-goldLeaf-500/80 bg-indigoDeep-900 overflow-hidden flex items-center justify-center shadow-[0_0_26px_rgba(212,175,55,0.3)]">
+                        <img
+                            src="vera-oli-logo.png"
+                            alt="Vera Oli Logo"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <span class="hidden font-serif text-2xl text-goldLeaf-400 font-bold">VO</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl font-bold text-goldLeaf-500 tracking-wide mb-3">Vera Oli</h1>
+                    <p id="uiHeroSubtitle" class="text-sm sm:text-base text-pearlText leading-relaxed mb-4">Osobna natalna karta i PDF čitanje</p>
+
+                    <div class="flex items-center justify-center gap-3 text-goldLeaf-400/80 text-xs mb-4">
+                        <span class="h-px w-12 bg-goldLeaf-500/60"></span>
+                        <span>✦</span>
+                        <span class="h-px w-12 bg-goldLeaf-500/60"></span>
+                    </div>
+
+                    <p id="uiHeroPrice" class="text-sm sm:text-base font-medium text-pearlText tracking-wide mb-7">15 € karta · 30 € tumačenje</p>
+
+                    <button type="button" id="heroOrderBtn" class="btn-gold px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base tracking-wide">
+                        <span id="uiHeroOrderBtn">Naruči čitanje</span>
+                    </button>
+
+                    <!-- Brze kratice unutar početne kartice -->
+                    <div class="mt-8 pt-6 border-t border-goldLeaf-500/25 flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" data-quick-view="natal" class="quick-chip px-3.5 py-1.5 rounded-full border border-goldLeaf-500/40 bg-indigoDeep-950/70 hover:bg-goldLeaf-500/20 text-pearlText text-xs transition-all">☉ <span class="lbl-chip-natal">Natalna karta</span></button>
+                        <button type="button" data-quick-view="synastry" class="quick-chip px-3.5 py-1.5 rounded-full border border-goldLeaf-500/40 bg-indigoDeep-950/70 hover:bg-goldLeaf-500/20 text-pearlText text-xs transition-all">⚯ <span class="lbl-chip-synastry">Sinastrija</span></button>
+                        <button type="button" data-quick-view="carto" class="quick-chip px-3.5 py-1.5 rounded-full border border-goldLeaf-500/40 bg-indigoDeep-950/70 hover:bg-goldLeaf-500/20 text-pearlText text-xs transition-all">◎ <span class="lbl-chip-carto">Astro kartografija</span></button>
+                        <button type="button" data-quick-view="tarot" class="quick-chip px-3.5 py-1.5 rounded-full border border-goldLeaf-500/40 bg-indigoDeep-950/70 hover:bg-goldLeaf-500/20 text-pearlText text-xs transition-all">✦ <span class="lbl-chip-tarot">Tarot</span></button>
+                        <button type="button" data-quick-view="healing" class="quick-chip px-3.5 py-1.5 rounded-full border border-goldLeaf-500/40 bg-indigoDeep-950/70 hover:bg-goldLeaf-500/20 text-pearlText text-xs transition-all">☽ <span class="lbl-chip-healing">Healing &amp; Medium</span></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 2. NATALNA KARTA                                           -->
+            <!-- ========================================================== -->
+            <section id="view-natal" class="app-view hidden fade-in space-y-6">
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <h2 id="uiNatalHeading" class="font-serif text-3xl text-gold-foil mb-1">Natalna karta</h2>
+                    <p id="uiNatalIntro" class="text-xs sm:text-sm text-pearlText/75 mb-6">Ovaj interaktivni prikaz služi kao brzi uvod. Sve dubinske analize i osobne PDF izvještaje izrađuje osobno Vera Oli i šalje vam na e-mail.</p>
+
+                    <form id="natalForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label id="lblNatalName" class="block text-[11px] uppercase tracking-wider text-goldLeaf-200 mb-1">Ime</label>
+                            <input type="text" id="natalName" placeholder="Ana" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/85 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                        </div>
+                        <div>
+                            <label id="lblNatalDate" class="block text-[11px] uppercase tracking-wider text-goldLeaf-200 mb-1">Datum rođenja *</label>
+                            <input type="date" id="natalDate" required value="1994-05-14" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/85 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                        </div>
+                        <div>
+                            <label id="lblNatalTime" class="block text-[11px] uppercase tracking-wider text-goldLeaf-200 mb-1">Vrijeme rođenja *</label>
+                            <input type="time" id="natalTime" required value="10:30" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/85 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                        </div>
+                        <div>
+                            <label id="lblNatalPlace" class="block text-[11px] uppercase tracking-wider text-goldLeaf-200 mb-1">Mjesto rođenja *</label>
+                            <input type="text" id="natalPlace" required value="Zagreb" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/85 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap gap-3 pt-2">
+                            <button type="submit" id="btnCalcNatal" class="btn-gold px-6 py-2.5 rounded-xl font-semibold text-sm">Izračunaj kartu</button>
+                            <button type="button" data-order-plan="pdf30" class="order-trigger px-5 py-2.5 rounded-xl border border-goldLeaf-500/50 bg-indigoDeep-900/80 hover:bg-goldLeaf-500/15 text-goldLeaf-200 text-sm font-medium transition-all">
+                                <span class="ui-cta-pdf">Naruči osobni PDF (15 € / 30 €)</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="natalResult" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-6 glass-card rounded-2xl p-6 flex flex-col items-center">
+                        <h3 id="uiWheelTitle" class="font-serif text-xl text-goldLeaf-300 self-start mb-4">Zodijački kotač</h3>
+                        <div class="w-full max-w-[360px] aspect-square">
+                            <svg id="natalSvg" viewBox="0 0 400 400" class="w-full h-full"></svg>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
+                        <h3 id="uiPositionsTitle" class="font-serif text-xl text-goldLeaf-300">Izračunate pozicije</h3>
+                        <div id="natalPositionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 3. ASTRO SINASTRIJA                                        -->
+            <!-- ========================================================== -->
+            <section id="view-synastry" class="app-view hidden fade-in space-y-6">
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <h2 id="uiSynHeading" class="font-serif text-3xl text-gold-foil mb-1">Astro sinastrija</h2>
+                    <p id="uiSynIntro" class="text-xs sm:text-sm text-pearlText/75 mb-6">Brzi uvod u sklad dviju energija. Za cjelovito osobno PDF tumačenje vašeg odnosa, naručite čitanje koje osobno izrađuje Vera Oli.</p>
+
+                    <form id="synastryForm" class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="p-4 rounded-xl bg-indigoDeep-950/65 border border-goldLeaf-500/25 space-y-3">
+                                <h3 id="uiPerson1Label" class="font-serif text-lg text-goldLeaf-300">Osoba 1</h3>
+                                <input type="text" id="synName1" value="Ana" placeholder="Ime" class="w-full px-3.5 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-sm">
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <input type="date" id="synDate1" value="1994-05-14" class="w-full px-3 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-xs">
+                                    <input type="time" id="synTime1" value="10:30" class="w-full px-3 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-xs">
+                                </div>
+                                <input type="text" id="synCity1" value="Zagreb" placeholder="Grad" class="w-full px-3.5 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-sm">
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-indigoDeep-950/65 border border-goldLeaf-500/25 space-y-3">
+                                <h3 id="uiPerson2Label" class="font-serif text-lg text-goldLeaf-300">Osoba 2</h3>
+                                <input type="text" id="synName2" value="Luka" placeholder="Ime" class="w-full px-3.5 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-sm">
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <input type="date" id="synDate2" value="1992-11-08" class="w-full px-3 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-xs">
+                                    <input type="time" id="synTime2" value="18:15" class="w-full px-3 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-xs">
+                                </div>
+                                <input type="text" id="synCity2" value="Stockholm" placeholder="Grad" class="w-full px-3.5 py-2 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-sm">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <button type="submit" id="btnCalcSyn" class="btn-gold px-6 py-2.5 rounded-xl font-semibold text-sm">Prikaži pregled</button>
+                            <button type="button" data-order-plan="pdf30" class="order-trigger px-5 py-2.5 rounded-xl border border-goldLeaf-500/50 bg-indigoDeep-900/80 hover:bg-goldLeaf-500/15 text-goldLeaf-200 text-sm font-medium transition-all">
+                                <span class="ui-cta-syn-pdf">Naruči osobnu Sinastriju (PDF)</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="synastryResult" class="glass-card rounded-2xl p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 id="synPairTitle" class="font-serif text-2xl text-goldLeaf-300">Ana &amp; Luka</h3>
+                        <span id="synTotalBadge" class="px-4 py-1 rounded-full bg-goldLeaf-500/20 border border-goldLeaf-400/50 text-goldLeaf-200 text-sm font-semibold">84%</span>
+                    </div>
+                    <div id="synBars" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    <div id="synHighlights" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2"></div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 4. ASTRO KARTOGRAFIJA                                      -->
+            <!-- ========================================================== -->
+            <section id="view-carto" class="app-view hidden fade-in space-y-6">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+                    <div>
+                        <h2 id="uiCartoHeading" class="font-serif text-3xl text-gold-foil mb-1">Astro kartografija</h2>
+                        <p id="uiCartoIntro" class="text-xs sm:text-sm text-pearlText/75">Otkrijte gradove u kojima vaše planetarne linije podržavaju ljubav, karijeru i mir. Potpunu osobnu analizu u PDF obliku izrađuje Vera Oli.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="date" id="cartoDate" value="1994-05-14" class="px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/85 border border-goldLeaf-500/35 text-pearlText text-sm">
+                        <input type="time" id="cartoTime" value="10:30" class="px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/85 border border-goldLeaf-500/35 text-pearlText text-sm">
+                        <input type="text" id="cartoBirthCity" value="Zagreb" placeholder="Mjesto rođenja" class="px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/85 border border-goldLeaf-500/35 text-pearlText text-sm">
+                    </div>
+
+                    <div id="citySelectorGrid" class="flex flex-wrap gap-2"></div>
+
+                    <div id="cartoCityDetail" class="p-5 rounded-xl bg-indigoDeep-950/75 border border-goldLeaf-500/35 space-y-2"></div>
+
+                    <button type="button" data-order-plan="pdf30" class="order-trigger btn-gold px-6 py-2.5 rounded-xl font-semibold text-sm">
+                        <span id="uiCartoOrderBtn">Naruči osobnu Astro kartografiju (PDF)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5. TAROT                                                   -->
+            <!-- ========================================================== -->
+            <section id="view-tarot" class="app-view hidden fade-in space-y-6">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h2 id="uiTarotHeading" class="font-serif text-3xl text-gold-foil mb-1">Tarot</h2>
+                        <p id="uiTarotIntro" class="text-xs sm:text-sm text-pearlText/75">Odaberite otvaranje i kliknite na karte da se okrenu. Za osobno i detaljno PDF Tarot tumačenje obratite se Veri Oli.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" data-spread="1" class="spread-btn px-4 py-2 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-goldLeaf-200 text-xs font-semibold transition-all">
+                            <span id="uiSpread1Btn">1 karta (Dnevni savjet)</span>
+                        </button>
+                        <button type="button" data-spread="3" class="spread-btn px-4 py-2 rounded-xl border border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 text-xs font-medium transition-all">
+                            <span id="uiSpread3Btn">3 karte (Prošlost, Sadašnjost, Budućnost)</span>
+                        </button>
+                        <button type="button" id="shuffleTarotBtn" class="btn-gold px-5 py-2 rounded-xl text-xs font-semibold">
+                            <span id="uiShuffleBtn">Promiješaj i izvuci</span>
+                        </button>
+                    </div>
+
+                    <div id="tarotCardsRow" class="flex flex-wrap justify-center gap-6 py-4"></div>
+
+                    <div id="tarotMeaningsBox" class="space-y-2.5"></div>
+
+                    <div class="pt-2">
+                        <button type="button" data-order-plan="pdf30" class="order-trigger px-6 py-2.5 rounded-xl border border-goldLeaf-500/50 bg-indigoDeep-900/80 hover:bg-goldLeaf-500/15 text-goldLeaf-200 text-sm font-medium transition-all">
+                            <span id="uiTarotOrderBtn">Naruči osobno Tarot PDF čitanje</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 6. HEALING & MEDIUM                                        -->
+            <!-- ========================================================== -->
+            <section id="view-healing" class="app-view hidden fade-in space-y-6">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h2 id="uiHealingHeading" class="font-serif text-3xl text-gold-foil mb-1">Healing &amp; Medium</h2>
+                        <p id="uiHealingIntro" class="text-xs sm:text-sm text-pearlText/75">Smirujući uvod u energetsko čišćenje i duhovno vodstvo. Privatne sesije i osobni PDF paket (50 €) vodi osobno Vera Oli.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" data-healing-mode="medium" class="healing-mode-btn px-4 py-2 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-goldLeaf-200 text-xs font-semibold transition-all">
+                            <span id="uiModeMedium">☽ Medium čitanje</span>
+                        </button>
+                        <button type="button" data-healing-mode="protection" class="healing-mode-btn px-4 py-2 rounded-xl border border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 text-xs font-medium transition-all">
+                            <span id="uiModeProtect">⬡ Energetske zaštite &amp; čišćenje</span>
+                        </button>
+                    </div>
+
+                    <div id="protectionSubTabs" class="hidden flex flex-wrap gap-2">
+                        <button type="button" data-prot="home" class="prot-btn px-3.5 py-1.5 rounded-full border border-goldLeaf-400 bg-goldLeaf-500/20 text-goldLeaf-200 text-xs">Zaštita doma</button>
+                        <button type="button" data-prot="aura" class="prot-btn px-3.5 py-1.5 rounded-full border border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 text-xs">Energetski štit aure</button>
+                        <button type="button" data-prot="chakra" class="prot-btn px-3.5 py-1.5 rounded-full border border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 text-xs">Čišćenje čakri</button>
+                    </div>
+
+                    <div id="healingContentCard" class="p-6 rounded-xl bg-indigoDeep-950/75 border border-goldLeaf-500/35 space-y-4"></div>
+
+                    <button type="button" data-order-plan="healing50" class="order-trigger btn-gold px-6 py-2.5 rounded-xl font-semibold text-sm">
+                        <span id="uiHealingOrderBtn">Rezerviraj Healing &amp; Medium paket (50 €)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 7. ADMIN PANEL (Za Veru Oli)                               -->
+            <!-- ========================================================== -->
+            <section id="view-admin" class="app-view hidden fade-in space-y-6">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-goldLeaf-500/25 pb-4">
+                        <div>
+                            <h2 id="uiAdminHeading" class="font-serif text-3xl text-gold-foil">Admin Panel — Vera Oli</h2>
+                            <p id="uiAdminSub" class="text-xs sm:text-sm text-pearlText/75">Pregledajte narudžbe i upite, uredite nacrt odgovora i potvrdite slanje PDF izvještaja.</p>
+                        </div>
+                        <span id="adminBadge" class="px-3 py-1 rounded-full bg-goldLeaf-500/15 border border-goldLeaf-400/50 text-goldLeaf-200 text-xs font-medium">Spreman za potvrdu</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Lijevo: Lista narudžbi i uređivanje odgovora -->
+                        <div class="lg:col-span-6 space-y-4">
+                            <div id="adminList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+
+                            <div class="p-4 rounded-xl bg-indigoDeep-950/80 border border-goldLeaf-500/30 space-y-3">
+                                <div class="text-xs text-pearlText/70">
+                                    <span id="uiAdminClientLabel">Klijent:</span>
+                                    <strong id="adminSelectedClient" class="text-goldLeaf-200 ml-1">—</strong>
+                                </div>
+                                <textarea id="adminDraftTextarea" rows="6" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-900 border border-goldLeaf-500/30 text-pearlText text-sm leading-relaxed focus:outline-none focus:border-goldLeaf-400"></textarea>
+                                <button type="button" id="adminConfirmSendBtn" class="btn-gold px-6 py-2.5 rounded-xl font-semibold text-sm w-full sm:w-auto">
+                                    <span id="uiAdminSendBtn">Potvrdi i pošalji e-mail</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Desno: Naslovnica i PDF / Email pregled -->
+                        <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-goldLeaf-500/60 bg-indigoDeep-950">
+                            <div class="relative h-64 overflow-hidden border-b border-goldLeaf-500/40">
+                                <img
+                                    src="vera-oli-example.jpg"
+                                    alt="Primjer personaliziranog PDF čitanja"
+                                    class="w-full h-full object-cover object-center"
+                                    onerror="this.style.display='none'"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-indigoDeep-950 via-indigoDeep-950/25 to-transparent flex flex-col justify-between p-4">
+                                    <div class="inline-flex items-center gap-2 self-start bg-indigoDeep-950/85 border border-goldLeaf-500/60 rounded-full px-2.5 py-1">
+                                        <img src="vera-oli-logo.png" alt="Vera Oli" class="w-5 h-5 rounded-full object-cover" onerror="this.style.display='none'">
+                                        <span class="font-serif text-[11px] tracking-[0.16em] text-goldLeaf-300 font-semibold">VERA OLI</span>
+                                    </div>
+                                    <p id="uiAdminPreviewCaption" class="text-xs text-goldLeaf-200 font-medium">PDF / E-mail pregled čitanja</p>
+                                </div>
+                            </div>
+                            <div class="p-4 text-sm text-pearlText/90 whitespace-pre-line leading-relaxed max-h-48 overflow-y-auto" id="adminPreviewBody"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- MODAL: NARUDŽBA I PLAĆANJE (15 € / 30 € / 50 €)            -->
+    <!-- ========================================================== -->
+    <div id="orderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+        <div class="glass-card rounded-2xl max-w-lg w-full p-6 relative fade-in my-auto border border-goldLeaf-500/70">
+            <button type="button" id="closeOrderModal" class="absolute top-3.5 right-4 text-pearlText/70 hover:text-white text-2xl leading-none">&times;</button>
+
+            <div class="flex items-center gap-3 mb-2 pr-6">
+                <img src="vera-oli-logo.png" alt="Vera Oli Logo" class="w-10 h-10 rounded-full border border-goldLeaf-500/70 object-cover flex-shrink-0" onerror="this.style.display='none'">
+                <div>
+                    <h3 id="uiOrderModalTitle" class="font-serif text-2xl text-gold-foil leading-tight">Naruči čitanje</h3>
+                    <p id="uiOrderModalSub" class="text-xs text-pearlText/75">Osobna izrada i dostava PDF izvještaja na vaš e-mail.</p>
+                </div>
+            </div>
+
+            <!-- Primjer personaliziranog PDF čitanja -->
+            <div class="relative rounded-xl overflow-hidden border border-goldLeaf-500/60 mb-4 h-40">
+                <img
+                    src="vera-oli-example.jpg"
+                    alt="Primjer personaliziranog PDF čitanja"
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.style.display='none'"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-indigoDeep-950/90 via-indigoDeep-950/20 to-transparent flex items-end p-3">
+                    <span id="uiOrderImageCaption" class="text-xs font-medium text-goldLeaf-200">Primjer tvog personaliziranog PDF čitanja</span>
+                </div>
+            </div>
+
+            <form id="orderForm" class="space-y-3.5">
+                <!-- Paketi -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-plan="chart15" class="plan-btn p-2.5 rounded-xl border border-goldLeaf-500/35 bg-indigoDeep-950/75 text-left transition-all">
+                        <div class="text-[10px] text-pearlText/75" id="uiPlan15Label">Osobna karta</div>
+                        <div class="font-serif text-lg text-goldLeaf-300 font-bold">15 €</div>
+                    </button>
+                    <button type="button" data-plan="pdf30" class="plan-btn p-2.5 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-left transition-all">
+                        <div class="text-[10px] text-pearlText/85" id="uiPlan30Label">Tumačenje PDF</div>
+                        <div class="font-serif text-lg text-goldLeaf-200 font-bold">30 €</div>
+                    </button>
+                    <button type="button" data-plan="healing50" class="plan-btn p-2.5 rounded-xl border border-goldLeaf-500/35 bg-indigoDeep-950/75 text-left transition-all">
+                        <div class="text-[10px] text-pearlText/75" id="uiPlan50Label">Healing paket</div>
+                        <div class="font-serif text-lg text-goldLeaf-300 font-bold">50 €</div>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="text" id="orderName" required placeholder="Vaše ime" class="px-3.5 py-2 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                    <input type="email" id="orderEmail" required placeholder="E-mail za dostavu PDF-a" class="px-3.5 py-2 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                </div>
+                <textarea id="orderNote" rows="2" placeholder="Vaša usluga, datum rođenja ili pitanje..." class="w-full px-3.5 py-2 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400"></textarea>
+
+                <!-- Metode plaćanja -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-pay="card" class="pay-btn py-2 px-2 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-[11px] font-semibold text-pearlText">Kartica (Stripe)</button>
+                    <button type="button" data-pay="paypal" class="pay-btn py-2 px-2 rounded-xl border border-goldLeaf-500/30 bg-indigoDeep-950/75 text-[11px] text-pearlText/80">PayPal</button>
+                    <button type="button" data-pay="swish" class="pay-btn py-2 px-2 rounded-xl border border-goldLeaf-500/30 bg-indigoDeep-950/75 text-[11px] text-pearlText/80">Swish (SE)</button>
+                </div>
+
+                <button type="submit" id="orderSubmitBtn" class="w-full btn-gold py-3 rounded-xl font-semibold text-sm">
+                    Potvrdi narudžbu (30 €)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MODAL: PITAJ VERU OLI                                      -->
+    <!-- ========================================================== -->
+    <div id="inquiryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 relative fade-in border border-goldLeaf-500/70">
+            <button type="button" id="closeInquiryModal" class="absolute top-3.5 right-4 text-pearlText/70 hover:text-white text-2xl leading-none">&times;</button>
+            <div class="flex items-center gap-3 mb-3 pr-6">
+                <img src="vera-oli-logo.png" alt="Vera Oli Logo" class="w-10 h-10 rounded-full border border-goldLeaf-500/70 object-cover flex-shrink-0" onerror="this.style.display='none'">
+                <div>
+                    <h3 id="uiInquiryTitle" class="font-serif text-2xl text-gold-foil leading-tight">Pitaj Veru Oli</h3>
+                    <p id="uiInquirySub" class="text-xs text-pearlText/75">Vaše pitanje stiže direktno Veri Oli na pregled i osobni odgovor putem e-maila.</p>
+                </div>
+            </div>
+            <form id="inquiryForm" class="space-y-3">
+                <input type="text" id="inqName" required placeholder="Vaše ime" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                <input type="email" id="inqEmail" required placeholder="Vaš e-mail" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                <textarea id="inqMessage" required rows="4" placeholder="Upišite svoje pitanje..." class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400"></textarea>
+                <button type="submit" id="uiInquirySubmit" class="w-full btn-gold py-2.5 rounded-xl font-semibold text-sm">Pošalji pitanje</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MODAL: PRIJAVA / REGISTRACIJA                              -->
+    <!-- ========================================================== -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-md w-full p-6 relative fade-in border border-goldLeaf-500/70">
+            <button type="button" id="closeAuthModal" class="absolute top-3.5 right-4 text-pearlText/70 hover:text-white text-2xl leading-none">&times;</button>
+            <div class="flex items-center gap-3 mb-3 pr-6">
+                <img src="vera-oli-logo.png" alt="Vera Oli Logo" class="w-10 h-10 rounded-full border border-goldLeaf-500/70 object-cover flex-shrink-0" onerror="this.style.display='none'">
+                <div>
+                    <h3 id="uiAuthTitle" class="font-serif text-2xl text-gold-foil leading-tight">Prijava / Registracija</h3>
+                    <p id="uiAuthSub" class="text-xs text-pearlText/75">Spremite svoje podatke kako biste lakše pratili poslana pitanja i PDF narudžbe.</p>
+                </div>
+            </div>
+            <form id="authForm" class="space-y-3">
+                <input type="text" id="authName" required placeholder="Ime" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                <input type="email" id="authEmail" required placeholder="E-mail" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                <input type="password" id="authPassword" required placeholder="Lozinka" class="w-full px-3.5 py-2.5 rounded-xl bg-indigoDeep-950/90 border border-goldLeaf-500/35 text-pearlText text-sm focus:outline-none focus:border-goldLeaf-400">
+                <button type="submit" id="uiAuthSubmit" class="w-full btn-gold py-2.5 rounded-xl font-semibold text-sm">Nastavi</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast obavijest -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 glass-card border border-goldLeaf-400 px-5 py-3 rounded-xl text-sm text-goldLeaf-200 shadow-2xl fade-in">
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ==========================================
+            // LOKALIZACIJA (HR / EN / SV)
+            // ==========================================
+            const TEXT = {
+                hr: {
+                    sidebarTagline: 'Osobna čitanja & PDF',
+                    navHome: 'Početna',
+                    navNatal: 'Natalna karta',
+                    navSynastry: 'Astro sinastrija',
+                    navCarto: 'Astro kartografija',
+                    navTarot: 'Tarot',
+                    navHealing: 'Healing & Medium',
+                    navInquiry: 'Pitaj Veru Oli',
+                    navAuth: 'Prijava / Registracija',
+                    navAdmin: 'Admin Panel',
+                    priceLabel: 'Cjenik',
+                    priceValue: '15 € karta · 30 € tumačenje',
+                    heroSubtitle: 'Osobna natalna karta i PDF čitanje',
+                    heroOrderBtn: 'Naruči čitanje',
+                    natalHeading: 'Natalna karta',
+                    natalIntro: 'Ovaj interaktivni prikaz služi kao brzi uvod. Sve dubinske analize i osobne PDF izvještaje izrađuje osobno Vera Oli i šalje vam na e-mail.',
+                    btnCalcNatal: 'Izračunaj kartu',
+                    wheelTitle: 'Zodijački kotač',
+                    positionsTitle: 'Izračunate pozicije',
+                    ctaPdf: 'Naruči osobni PDF (15 € / 30 €)',
+                    synHeading: 'Astro sinastrija',
+                    synIntro: 'Brzi uvod u sklad dviju energija. Za cjelovito osobno PDF tumačenje vašeg odnosa, naručite čitanje koje osobno izrađuje Vera Oli.',
+                    person1: 'Osoba 1',
+                    person2: 'Osoba 2',
+                    btnCalcSyn: 'Prikaži pregled',
+                    ctaSynPdf: 'Naruči osobnu Sinastriju (PDF)',
+                    cartoHeading: 'Astro kartografija',
+                    cartoIntro: 'Otkrijte gradove u kojima vaše planetarne linije podržavaju ljubav, karijeru i mir. Potpunu osobnu analizu u PDF obliku izrađuje Vera Oli.',
+                    cartoOrderBtn: 'Naruči osobnu Astro kartografiju (PDF)',
+                    tarotHeading: 'Tarot',
+                    tarotIntro: 'Odaberite otvaranje i kliknite na karte da se okrenu. Za osobno i detaljno PDF Tarot tumačenje obratite se Veri Oli.',
+                    spread1: '1 karta (Dnevni savjet)',
+                    spread3: '3 karte (Prošlost, Sadašnjost, Budućnost)',
+                    shuffleBtn: 'Promiješaj i izvuci',
+                    tarotOrderBtn: 'Naruči osobno Tarot PDF čitanje',
+                    tarotPositions: ['Prošlost', 'Sadašnjost', 'Budućnost'],
+                    healingHeading: 'Healing & Medium',
+                    healingIntro: 'Smirujući uvod u energetsko čišćenje i duhovno vodstvo. Privatne sesije i osobni PDF paket (50 €) vodi osobno Vera Oli.',
+                    modeMedium: '☽ Medium čitanje',
+                    modeProtect: '⬡ Energetske zaštite & čišćenje',
+                    healingOrderBtn: 'Rezerviraj Healing & Medium paket (50 €)',
+                    adminHeading: 'Admin Panel — Vera Oli',
+                    adminSub: 'Pregledajte narudžbe i upite, uredite nacrt odgovora i potvrdite slanje PDF izvještaja.',
+                    adminClientLabel: 'Klijent:',
+                    adminSendBtn: 'Potvrdi i pošalji e-mail',
+                    adminPreviewCaption: 'PDF / E-mail pregled čitanja',
+                    orderModalTitle: 'Naruči čitanje',
+                    orderModalSub: 'Osobna izrada i dostava PDF izvještaja na vaš e-mail.',
+                    orderImageCaption: 'Primjer tvog personaliziranog PDF čitanja',
+                    plan15: 'Osobna karta',
+                    plan30: 'Tumačenje PDF',
+                    plan50: 'Healing paket',
+                    orderConfirmPrefix: 'Potvrdi narudžbu',
+                    inquiryTitle: 'Pitaj Veru Oli',
+                    inquirySub: 'Vaše pitanje stiže direktno Veri Oli na pregled i osobni odgovor putem e-maila.',
+                    inquirySubmit: 'Pošalji pitanje',
+                    authTitle: 'Prijava / Registracija',
+                    authSub: 'Spremite svoje podatke kako biste lakše pratili poslana pitanja i PDF narudžbe.',
+                    authSubmit: 'Nastavi',
+                    toastOrderSaved: 'Narudžba je zaprimljena i dodana u Admin Panel!',
+                    toastInquirySaved: 'Pitanje je poslano Veri Oli i spremno za pregled u Admin Panelu.',
+                    toastEmailSent: 'Odgovor potvrđen i označen kao poslan!',
+                    toastAuthOk: 'Uspješno ste prijavljeni kao'
+                },
+                en: {
+                    sidebarTagline: 'Personal Readings & PDF',
+                    navHome: 'Home',
+                    navNatal: 'Natal Chart',
+                    navSynastry: 'Astro Synastry',
+                    navCarto: 'Astrocartography',
+                    navTarot: 'Tarot',
+                    navHealing: 'Healing & Medium',
+                    navInquiry: 'Ask Vera Oli',
+                    navAuth: 'Login / Register',
+                    navAdmin: 'Admin Panel',
+                    priceLabel: 'Pricing',
+                    priceValue: '€15 chart · €30 reading',
+                    heroSubtitle: 'Personal natal chart and PDF reading',
+                    heroOrderBtn: 'Order Reading',
+                    natalHeading: 'Natal Chart',
+                    natalIntro: 'This interactive preview serves as a quick introduction. Full personal analyses and PDF reports are crafted personally by Vera Oli and sent by email.',
+                    btnCalcNatal: 'Calculate Chart',
+                    wheelTitle: 'Zodiac Wheel',
+                    positionsTitle: 'Calculated Positions',
+                    ctaPdf: 'Order Personal PDF (€15 / €30)',
+                    synHeading: 'Astro Synastry',
+                    synIntro: 'A quick overview of two energies together. For a complete personal Synastry PDF report, order a reading from Vera Oli.',
+                    person1: 'Person 1',
+                    person2: 'Person 2',
+                    btnCalcSyn: 'Show Overview',
+                    ctaSynPdf: 'Order Personal Synastry (PDF)',
+                    cartoHeading: 'Astrocartography',
+                    cartoIntro: 'Explore cities where your planetary lines support love, career, and peace. Your personal PDF report is prepared by Vera Oli.',
+                    cartoOrderBtn: 'Order Personal Astrocartography (PDF)',
+                    tarotHeading: 'Tarot',
+                    tarotIntro: 'Choose a spread and click the cards to flip them. For a personal, in-depth Tarot PDF reading, contact Vera Oli.',
+                    spread1: '1 Card (Daily Guidance)',
+                    spread3: '3 Cards (Past, Present, Future)',
+                    shuffleBtn: 'Shuffle & Draw',
+                    tarotOrderBtn: 'Order Personal Tarot PDF Reading',
+                    tarotPositions: ['Past', 'Present', 'Future'],
+                    healingHeading: 'Healing & Medium',
+                    healingIntro: 'A calm introduction to energy cleansing and spiritual guidance. Private sessions and personal PDF packages (€50) are led by Vera Oli.',
+                    modeMedium: '☽ Mediumship Reading',
+                    modeProtect: '⬡ Energy Protection & Cleansing',
+                    healingOrderBtn: 'Book Healing & Medium Package (€50)',
+                    adminHeading: 'Admin Panel — Vera Oli',
+                    adminSub: 'Review orders and inquiries, edit your reply draft, and confirm PDF delivery.',
+                    adminClientLabel: 'Client:',
+                    adminSendBtn: 'Confirm & Send Email',
+                    adminPreviewCaption: 'PDF / Email Reading Preview',
+                    orderModalTitle: 'Order Reading',
+                    orderModalSub: 'Personally prepared and delivered as a PDF report by email.',
+                    orderImageCaption: 'Example of your personalized PDF reading',
+                    plan15: 'Personal Chart',
+                    plan30: 'PDF Reading',
+                    plan50: 'Healing Package',
+                    orderConfirmPrefix: 'Confirm Order',
+                    inquiryTitle: 'Ask Vera Oli',
+                    inquirySub: 'Your question goes directly to Vera Oli for a personal email reply.',
+                    inquirySubmit: 'Send Question',
+                    authTitle: 'Login / Register',
+                    authSub: 'Save your details to easily keep track of your questions and PDF orders.',
+                    authSubmit: 'Continue',
+                    toastOrderSaved: 'Order received and added to the Admin Panel!',
+                    toastInquirySaved: 'Question sent to Vera Oli and ready in the Admin Panel.',
+                    toastEmailSent: 'Reply confirmed and marked as sent!',
+                    toastAuthOk: 'Signed in as'
+                },
+                sv: {
+                    sidebarTagline: 'Personliga Läsningar & PDF',
+                    navHome: 'Hem',
+                    navNatal: 'Födelsekarta',
+                    navSynastry: 'Synastri',
+                    navCarto: 'Astrokartografi',
+                    navTarot: 'Tarot',
+                    navHealing: 'Healing & Medium',
+                    navInquiry: 'Fråga Vera Oli',
+                    navAuth: 'Logga in / Registrera',
+                    navAdmin: 'Admin Panel',
+                    priceLabel: 'Priser',
+                    priceValue: '15 € karta · 30 € tolkning',
+                    heroSubtitle: 'Personlig födelsekarta och PDF-läsning',
+                    heroOrderBtn: 'Beställ läsning',
+                    natalHeading: 'Födelsekarta',
+                    natalIntro: 'Denna interaktiva översikt fungerar som en snabb introduktion. Alla djupa analyser och personliga PDF-rapporter skapas personligen av Vera Oli och skickas via e-post.',
+                    btnCalcNatal: 'Beräkna karta',
+                    wheelTitle: 'Zodiakhjul',
+                    positionsTitle: 'Beräknade positioner',
+                    ctaPdf: 'Beställ personlig PDF (15 € / 30 €)',
+                    synHeading: 'Synastri',
+                    synIntro: 'En snabb översikt av harmonin mellan två personer. För en komplett personlig PDF-tolkning, beställ från Vera Oli.',
+                    person1: 'Person 1',
+                    person2: 'Person 2',
+                    btnCalcSyn: 'Visa översikt',
+                    ctaSynPdf: 'Beställ personlig Synastri (PDF)',
+                    cartoHeading: 'Astrokartografi',
+                    cartoIntro: 'Upptäck städer där dina planetlinjer stödjer kärlek, karriär och inre frid. Din personliga PDF-analys görs av Vera Oli.',
+                    cartoOrderBtn: 'Beställ personlig Astrokartografi (PDF)',
+                    tarotHeading: 'Tarot',
+                    tarotIntro: 'Välj läggning och klicka på korten för att vända dem. För en personlig PDF-tolkning i Tarot, beställ från Vera Oli.',
+                    spread1: '1 Kort (Dagens råd)',
+                    spread3: '3 Kort (Dåtid, Nutid, Framtid)',
+                    shuffleBtn: 'Blanda & dra',
+                    tarotOrderBtn: 'Beställ personlig Tarot-läsning (PDF)',
+                    tarotPositions: ['Dåtid', 'Nutid', 'Framtid'],
+                    healingHeading: 'Healing & Medium',
+                    healingIntro: 'En lugn introduktion till energirening och andlig vägledning. Privata sessioner och personliga PDF-paket (50 €) leds av Vera Oli.',
+                    modeMedium: '☽ Mediumläsning',
+                    modeProtect: '⬡ Energiskydd & rening',
+                    healingOrderBtn: 'Boka Healing & Medium-paket (50 €)',
+                    adminHeading: 'Admin Panel — Vera Oli',
+                    adminSub: 'Granska beställningar och frågor, redigera ditt svar och bekräfta PDF-utskick.',
+                    adminClientLabel: 'Klient:',
+                    adminSendBtn: 'Bekräfta & skicka e-post',
+                    adminPreviewCaption: 'PDF / E-post förhandsgranskning',
+                    orderModalTitle: 'Beställ läsning',
+                    orderModalSub: 'Personligt utformad och levererad som PDF via e-post.',
+                    orderImageCaption: 'Exempel på din personliga PDF-läsning',
+                    plan15: 'Personlig karta',
+                    plan30: 'PDF-tolkning',
+                    plan50: 'Healing-paket',
+                    orderConfirmPrefix: 'Bekräfta beställning',
+                    inquiryTitle: 'Fråga Vera Oli',
+                    inquirySub: 'Din fråga går direkt till Vera Oli för ett personligt svar via e-post.',
+                    inquirySubmit: 'Skicka fråga',
+                    authTitle: 'Logga in / Registrera',
+                    authSub: 'Spara dina uppgifter för att enkelt följa dina frågor och PDF-beställningar.',
+                    authSubmit: 'Fortsätt',
+                    toastOrderSaved: 'Beställning mottagen och tillagd i Admin Panel!',
+                    toastInquirySaved: 'Fråga skickad till Vera Oli och redo i Admin Panel.',
+                    toastEmailSent: 'Svar bekräftat och markerat som skickat!',
+                    toastAuthOk: 'Inloggad som'
+                }
+            };
+
+            const ZODIAC = [
+                { name: 'Ovan / Aries', sym: '♈' }, { name: 'Bik / Taurus', sym: '♉' },
+                { name: 'Blizanci / Gemini', sym: '♊' }, { name: 'Rak / Cancer', sym: '♋' },
+                { name: 'Lav / Leo', sym: '♌' }, { name: 'Djevica / Virgo', sym: '♍' },
+                { name: 'Vaga / Libra', sym: '♎' }, { name: 'Škorpion / Scorpio', sym: '♏' },
+                { name: 'Strijelac / Sagittarius', sym: '♐' }, { name: 'Jarac / Capricorn', sym: '♑' },
+                { name: 'Vodenjak / Aquarius', sym: '♒' }, { name: 'Ribe / Pisces', sym: '♓' }
+            ];
+
+            const CITIES = [
+                { name: 'Stockholm', line: 'Sun / MC', hr: 'Podržava vidljivost, karijeru i osobnu snagu.', en: 'Supports visibility, career growth, and personal strength.', sv: 'Stödjer synlighet, karriär och personlig styrka.' },
+                { name: 'Uppsala', line: 'Moon / IC', hr: 'Potiče unutarnji mir, stabilnost doma i duboku intuiciju.', en: 'Encourages inner peace, home stability, and deep intuition.', sv: 'Främjar inre frid, trygghet i hemmet och djup intuition.' },
+                { name: 'Zagreb', line: 'Venus / ASC', hr: 'Donosi toplinu u odnosima, kreativni sklad i društvenu podršku.', en: 'Brings warmth in relationships, harmony, and social support.', sv: 'Ger värme i relationer, harmoni och socialt stöd.' },
+                { name: 'Split', line: 'Jupiter / ASC', hr: 'Širi optimizam, nove prilike i radost svakodnevice.', en: 'Expands optimism, new opportunities, and daily joy.', sv: 'Öppnar för optimism, nya möjligheter och glädje.' },
+                { name: 'London', line: 'Mercury / MC', hr: 'Idealno za učenje, komunikaciju i poslovne kontakte.', en: 'Ideal for study, communication, and professional networking.', sv: 'Idealiskt för studier, kommunikation och kontakter.' },
+                { name: 'New York', line: 'Sun / DSC', hr: 'Dinamična partnerstva, ambicija i snažna životna iskra.', en: 'Dynamic partnerships, ambition, and a strong life spark.', sv: 'Dynamiska partnerskap, ambition och stark livskraft.' },
+                { name: 'Bali', line: 'Venus / IC', hr: 'Mjesto opuštanja, ljubavi prema sebi i kreativne obnove.', en: 'A place for rest, self-love, and creative renewal.', sv: 'En plats för återhämtning, självkärlek och förnyelse.' },
+                { name: 'Lisboa', line: 'Saturn / IC', hr: 'Uči strpljenju, stabilnim temeljima i dugoročnom miru.', en: 'Teaches patience, strong foundations, and long-term calm.', sv: 'Lär ut tålamod, stabila grunder och långsiktigt lugn.' }
+            ];
+
+            const TAROT_DECK = [
+                { num: '0', sym: '☼', hr: ['Luda', 'Novi početak, sloboda i povjerenje u put ispred vas.'], en: ['The Fool', 'A fresh start, freedom, and trust in the path ahead.'], sv: ['Narren', 'En nystart, frihet och tillit till vägen framåt.'] },
+                { num: 'II', sym: '☽', hr: ['Visoka Svećenica', 'Slušajte svoj unutarnji glas i tišinu prije odluke.'], en: ['The High Priestess', 'Listen to your inner voice and stillness before deciding.'], sv: ['Översteprästinnan', 'Lyssna till din inre röst och stillhet före beslut.'] },
+                { num: 'III', sym: '♀', hr: ['Carica', 'Obilje, kreativnost i njegovanje onoga što volite.'], en: ['The Empress', 'Abundance, creativity, and nurturing what you love.'], sv: ['Kejsarinnan', 'Överflöd, kreativitet och omtanke om det du älskar.'] },
+                { num: 'VI', sym: '⚯', hr: ['Ljubavnici', 'Važan izbor srca i usklađivanje u odnosu.'], en: ['The Lovers', 'An important choice of the heart and harmony in love.'], sv: ['De älskande', 'Ett viktigt hjärtats val och harmoni i relationer.'] },
+                { num: 'X', sym: '☸', hr: ['Kolo Sreće', 'Preokret koji vam otvara nova, povoljna vrata.'], en: ['Wheel of Fortune', 'A turning point opening new, favorable doors.'], sv: ['Lyckohjulet', 'En vändpunkt som öppnar nya, gynnsamma dörrar.'] },
+                { num: 'XVII', sym: '✦', hr: ['Zvijezda', 'Nada, iscjeljenje i jasan znak da ste na pravom putu.'], en: ['The Star', 'Hope, healing, and a clear sign you are on the right path.'], sv: ['Stjärnan', 'Hopp, läkning och ett tecken på att du är på rätt väg.'] },
+                { num: 'XIX', sym: '☉', hr: ['Sunce', 'Radost, jasnoća i uspjeh u narednom razdoblju.'], en: ['The Sun', 'Joy, clarity, and success in the coming period.'], sv: ['Solen', 'Glädje, klarhet och framgång under kommande tid.'] }
+            ];
+
+            // Stanje aplikacije
+            let lang = 'hr';
+            let currentPlan = 'pdf30';
+            let currentPay = 'card';
+            let currentSpread = 1;
+            let currentHealingMode = 'medium';
+            let currentProt = 'home';
+            let selectedCityIdx = 0;
+            let selectedRecordId = null;
+
+            const STORAGE_KEY = 'vera_oli_records_v1';
+            const USER_KEY = 'vera_oli_user_v1';
+
+            const defaultRecords = [
+                {
+                    id: 'seed-1',
+                    type: 'order',
+                    name: 'Maja K.',
+                    email: 'maja@primjer.hr',
+                    service: 'Tumačenje PDF (30 €)',
+                    note: 'Rođena 14.05.1994. u 10:30, Zagreb.',
+                    status: 'Na čekanju',
+                    draft: 'Draga Majo,\n\nu prilogu ti šaljem tvoje osobno PDF čitanje natalne karte.\n\nSunce i Mjesec ističu tvoju duboku intuiciju i snažnu potrebu za autentičnim putem. Slobodno mi javi ako želiš dodatno pojašnjenje.\n\nS ljubavlju,\nVera Oli'
+                },
+                {
+                    id: 'seed-2',
+                    type: 'inquiry',
+                    name: 'Erik S.',
+                    email: 'erik@primjer.se',
+                    service: 'Upit / Astrokartografi',
+                    note: 'Hej Vera, vilken stad passar mig bäst för karriär i höst?',
+                    status: 'Na čekanju',
+                    draft: 'Hej Erik,\n\nTack för din fråga! Jag ser att både Stockholm och Uppsala ger fina linjer för stabilitet och nya steg.\n\nVänliga hälsningar,\nVera Oli'
+                }
+            ];
+
+            function loadRecords() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRecords));
+                return [...defaultRecords];
+            }
+
+            function saveRecords(records) {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+            }
+
+            function showToast(msg) {
+                const t = document.getElementById('toast');
+                document.getElementById('toastText').textContent = msg;
+                t.classList.remove('hidden');
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(() => t.classList.add('hidden'), 3600);
+            }
+
+            function hashStr(str) {
+                let h = 2166136261;
+                for (let i = 0; i < str.length; i++) {
+                    h ^= str.charCodeAt(i);
+                    h = Math.imul(h, 16777619);
+                }
+                return Math.abs(h);
+            }
+
+            // ==========================================
+            // NAVIGACIJA I MOBILNI DRAWER
+            // ==========================================
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+
+            function openDrawer() {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            }
+            function closeDrawer() {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+
+            function switchView(viewId) {
+                document.querySelectorAll('.app-view').forEach(s => s.classList.add('hidden'));
+                const target = document.getElementById('view-' + viewId);
+                if (target) target.classList.remove('hidden');
+
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    if (btn.dataset.view === viewId) {
+                        btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-goldLeaf-500/55 bg-goldLeaf-500/15 text-goldLeaf-200';
+                    } else {
+                        btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-medium transition-all border border-transparent text-pearlText/85 hover:bg-indigoDeep-800/70 hover:text-goldLeaf-200';
+                    }
+                });
+
+                if (viewId === 'admin') renderAdminPanel();
+                closeDrawer();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ==========================================
+            // NATALNA KARTA (SVG KOTAČ)
+            // ==========================================
+            function renderNatalChart() {
+                const name = document.getElementById('natalName').value || 'Vera Oli';
+                const date = document.getElementById('natalDate').value || '1994-05-14';
+                const time = document.getElementById('natalTime').value || '10:30';
+                const place = document.getElementById('natalPlace').value || 'Zagreb';
+                const seed = hashStr(name + date + time + place);
+
+                const planets = [
+                    { label: 'Sun', sym: '☉', deg: seed % 360 },
+                    { label: 'Moon', sym: '☽', deg: (seed * 3 + 74) % 360 },
+                    { label: 'ASC', sym: '↑', deg: (seed * 5 + 140) % 360 },
+                    { label: 'Mercury', sym: '☿', deg: (seed * 2 + 28) % 360 },
+                    { label: 'Venus', sym: '♀', deg: (seed * 4 + 210) % 360 },
+                    { label: 'Mars', sym: '♂', deg: (seed * 7 + 305) % 360 }
+                ];
+
+                const svg = document.getElementById('natalSvg');
+                const cx = 200, cy = 200, rOuter = 180, rMid = 148, rPlanet = 114;
+                let markup = `
+                    <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="rgba(10,14,39,0.8)" stroke="#D4AF37" stroke-width="1.5"/>
+                    <circle cx="${cx}" cy="${cy}" r="${rMid}" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1"/>
+                    <circle cx="${cx}" cy="${cy}" r="${rPlanet - 26}" fill="rgba(27,42,90,0.45)" stroke="rgba(212,175,55,0.35)" stroke-width="1"/>
+                `;
+
+                for (let i = 0; i < 12; i++) {
+                    const ang = (i * 30 - 90) * Math.PI / 180;
+                    const x1 = cx + rMid * Math.cos(ang), y1 = cy + rMid * Math.sin(ang);
+                    const x2 = cx + rOuter * Math.cos(ang), y2 = cy + rOuter * Math.sin(ang);
+                    markup += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(212,175,55,0.35)" stroke-width="1"/>`;
+                    const tang = ((i * 30 + 15) - 90) * Math.PI / 180;
+                    const tx = cx + ((rOuter + rMid) / 2) * Math.cos(tang);
+                    const ty = cy + ((rOuter + rMid) / 2) * Math.sin(tang);
+                    markup += `<text x="${tx}" y="${ty + 5}" text-anchor="middle" fill="#FDE68A" font-size="14">${ZODIAC[i].sym}</text>`;
+                }
+
+                // Linije aspekata
+                for (let i = 0; i < planets.length; i++) {
+                    for (let j = i + 1; j < planets.length; j++) {
+                        const diff = Math.abs(planets[i].deg - planets[j].deg);
+                        if (diff % 90 < 16 || diff % 120 < 14) {
+                            const a1 = (planets[i].deg - 90) * Math.PI / 180;
+                            const a2 = (planets[j].deg - 90) * Math.PI / 180;
+                            markup += `<line x1="${cx + (rPlanet - 26) * Math.cos(a1)}" y1="${cy + (rPlanet - 26) * Math.sin(a1)}" x2="${cx + (rPlanet - 26) * Math.cos(a2)}" y2="${cy + (rPlanet - 26) * Math.sin(a2)}" stroke="rgba(212,175,55,0.45)" stroke-width="1"/>`;
+                        }
+                    }
+                }
+
+                // Planeti
+                planets.forEach(p => {
+                    const a = (p.deg - 90) * Math.PI / 180;
+                    const px = cx + rPlanet * Math.cos(a), py = cy + rPlanet * Math.sin(a);
+                    markup += `<circle cx="${px}" cy="${py}" r="13" fill="#0A0E27" stroke="#D4AF37" stroke-width="1.2"/>`;
+                    markup += `<text x="${px}" y="${py + 5}" text-anchor="middle" fill="#FEF3C7" font-size="13">${p.sym}</text>`;
+                });
+                svg.innerHTML = markup;
+
+                document.getElementById('natalPositionsList').innerHTML = planets.map(p => {
+                    const sign = ZODIAC[Math.floor(p.deg / 30)];
+                    const d = Math.floor(p.deg % 30);
+                    return `
+                        <div class="p-3 rounded-xl bg-indigoDeep-950/75 border border-goldLeaf-500/25 flex items-center justify-between">
+                            <span class="text-sm text-pearlText"><strong class="text-goldLeaf-300 mr-1.5">${p.sym}</strong>${p.label}</span>
+                            <span class="text-xs text-goldLeaf-200">${sign.sym} ${d}°</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // ==========================================
+            // ASTRO SINASTRIJA
+            // ==========================================
+            function renderSynastry() {
+                const n1 = document.getElementById('synName1').value || 'Osoba 1';
+                const n2 = document.getElementById('synName2').value || 'Osoba 2';
+                const seed = hashStr(n1 + document.getElementById('synDate1').value + n2 + document.getElementById('synDate2').value);
+
+                const love = 72 + (seed % 25);
+                const comm = 68 + ((seed * 3) % 28);
+                const passion = 75 + ((seed * 5) % 22);
+                const harmony = 70 + ((seed * 7) % 26);
+                const total = Math.round((love + comm + passion + harmony) / 4);
+
+                document.getElementById('synPairTitle').textContent = `${n1} & ${n2}`;
+                document.getElementById('synTotalBadge').textContent = `${total}%`;
+
+                const labels = lang === 'en'
+                    ? [['Love', love], ['Communication', comm], ['Passion', passion], ['Harmony', harmony]]
+                    : lang === 'sv'
+                        ? [['Kärlek', love], ['Kommunikation', comm], ['Passion', passion], ['Harmoni', harmony]]
+                        : [['Ljubav', love], ['Komunikacija', comm], ['Strast', passion], ['Sklad', harmony]];
+
+                document.getElementById('synBars').innerHTML = labels.map(([lbl, val]) => `
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs"><span class="text-pearlText/85">${lbl}</span><span class="text-goldLeaf-300 font-semibold">${val}%</span></div>
+                        <div class="h-2 rounded-full bg-indigoDeep-950 overflow-hidden border border-goldLeaf-500/20">
+                            <div class="h-full rounded-full bg-gradient-to-r from-goldLeaf-700 via-goldLeaf-500 to-goldLeaf-200" style="width:${val}%"></div>
+                        </div>
+                    </div>
+                `).join('');
+
+                const pairNotes = lang === 'en'
+                    ? ['Sun ☉ & Moon ☽ — Emotional balance', 'Venus ♀ & Mars ♂ — Strong attraction', 'Mercury ☿ — Open dialogue']
+                    : lang === 'sv'
+                        ? ['Sol ☉ & Måne ☽ — Känslomässig balans', 'Venus ♀ & Mars ♂ — Stark attraktion', 'Merkurius ☿ — Öppen dialog']
+                        : ['Sunce ☉ & Mjesec ☽ — Emocionalni sklad', 'Venera ♀ & Mars ♂ — Snažna privlačnost', 'Merkur ☿ — Otvoren dijalog'];
+
+                document.getElementById('synHighlights').innerHTML = pairNotes.map(n => `
+                    <div class="p-3 rounded-xl bg-indigoDeep-950/70 border border-goldLeaf-500/25 text-xs text-pearlText/90">${n}</div>
+                `).join('');
+            }
+
+            // ==========================================
+            // ASTRO KARTOGRAFIJA
+            // ==========================================
+            function renderCities() {
+                document.getElementById('citySelectorGrid').innerHTML = CITIES.map((c, idx) => `
+                    <button type="button" data-city-idx="${idx}" class="city-btn px-3.5 py-2 rounded-full border text-xs transition-all ${idx === selectedCityIdx ? 'border-goldLeaf-400 bg-goldLeaf-500/20 text-goldLeaf-200 font-semibold' : 'border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 hover:border-goldLeaf-400'}">${c.name}</button>
+                `).join('');
+
+                const c = CITIES[selectedCityIdx];
+                document.getElementById('cartoCityDetail').innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-serif text-2xl text-goldLeaf-300">${c.name}</h3>
+                        <span class="px-3 py-1 rounded-full bg-goldLeaf-500/15 border border-goldLeaf-400/40 text-goldLeaf-200 text-xs">${c.line}</span>
+                    </div>
+                    <p class="text-sm text-pearlText/85 leading-relaxed">${c[lang]}</p>
+                `;
+
+                document.querySelectorAll('.city-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedCityIdx = Number(btn.dataset.cityIdx);
+                        renderCities();
+                    });
+                });
+            }
+
+            // ==========================================
+            // TAROT
+            // ==========================================
+            function drawTarotCards() {
+                const pool = [...TAROT_DECK].sort(() => Math.random() - 0.5);
+                const chosen = pool.slice(0, currentSpread);
+                const posLabels = TEXT[lang].tarotPositions;
+
+                document.getElementById('tarotCardsRow').innerHTML = chosen.map((card, i) => `
+                    <div class="flex flex-col items-center gap-2">
+                        ${currentSpread === 3 ? `<span class="text-[11px] uppercase tracking-wider text-goldLeaf-300">${posLabels[i]}</span>` : ''}
+                        <div class="tarot-card" data-idx="${i}">
+                            <div class="tarot-inner">
+                                <div class="tarot-face tarot-back flex flex-col items-center justify-center p-4">
+                                    <div class="w-16 h-16 rounded-full border border-goldLeaf-400/70 flex items-center justify-center text-2xl text-goldLeaf-400">✦</div>
+                                    <span class="mt-3 font-serif text-[10px] tracking-[0.26em] text-goldLeaf-300/80 uppercase">Vera Oli</span>
+                                </div>
+                                <div class="tarot-face tarot-front flex flex-col items-center justify-between p-4 text-center">
+                                    <span class="text-xs font-serif text-goldLeaf-300 tracking-widest">${card.num}</span>
+                                    <span class="text-5xl text-goldLeaf-400">${card.sym}</span>
+                                    <span class="font-serif text-lg text-pearlText font-semibold leading-tight">${card[lang][0]}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.getElementById('tarotMeaningsBox').innerHTML = chosen.map(card => `
+                    <div class="p-3.5 rounded-xl bg-indigoDeep-950/75 border border-goldLeaf-500/25">
+                        <div class="font-serif text-lg text-goldLeaf-300">${card.sym} ${card[lang][0]}</div>
+                        <p class="text-xs text-pearlText/85 mt-0.5">${card[lang][1]}</p>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.tarot-card').forEach(el => {
+                    el.addEventListener('click', () => el.classList.toggle('flipped'));
+                });
+            }
+
+            // ==========================================
+            // HEALING & MEDIUM
+            // ==========================================
+            function renderHealingContent() {
+                const sub = document.getElementById('protectionSubTabs');
+                const card = document.getElementById('healingContentCard');
+
+                if (currentHealingMode === 'medium') {
+                    sub.classList.add('hidden');
+                    const copy = {
+                        hr: ['Medium čitanje', 'Pronađite miran trenutak, udahnite duboko i zapišite svoju namjeru prije osobnog čitanja.', 'Afirmacija: "Otvorena sam jasnom vodstvu, miru i istini."'],
+                        en: ['Mediumship Reading', 'Find a quiet moment, breathe deeply, and write down your intention before your personal reading.', 'Affirmation: "I am open to clear guidance, peace, and truth."'],
+                        sv: ['Mediumläsning', 'Hitta en lugn stund, andas djupt och skriv ner din intention före din personliga läsning.', 'Affirmation: "Jag är öppen för klar vägledning, frid och sanning."']
+                    }[lang];
+                    card.innerHTML = `<h3 class="font-serif text-2xl text-goldLeaf-300">${copy[0]}</h3><p class="text-sm text-pearlText/85">${copy[1]}</p><p class="text-sm italic text-goldLeaf-200 border-t border-goldLeaf-500/20 pt-3">${copy[2]}</p>`;
+                } else {
+                    sub.classList.remove('hidden');
+                    const protData = {
+                        home: {
+                            hr: ['Zaštita doma', 'Otvorite prozore, prođite prostorom uz namjeru mira i postavite zdjelicu morske soli kod ulaza.', 'Afirmacija: "Moj dom je ispunjen mirom, toplinom i svjetlom."'],
+                            en: ['Home Protection', 'Open the windows, walk through your space with calm intention, and place sea salt near the entrance.', 'Affirmation: "My home is filled with peace, warmth, and light."'],
+                            sv: ['Skydd av hemmet', 'Öppna fönstren, gå igenom ditt hem med lugn intention och ställ havssalt vid entrén.', 'Affirmation: "Mitt hem är fyllt av frid, värme och ljus."']
+                        },
+                        aura: {
+                            hr: ['Energetski štit aure', 'Zatvorite oči i zamislite tihi zlatni omotač oko svog tijela koji propušta samo dobro.', 'Afirmacija: "Moje granice su jasne, mirne i zaštićene."'],
+                            en: ['Aura Energy Shield', 'Close your eyes and picture a calm golden layer around your body welcoming only what serves you.', 'Affirmation: "My boundaries are clear, calm, and protected."'],
+                            sv: ['Auras energisköld', 'Blunda och föreställ dig ett stilla gyllene ljus runt kroppen som bara släpper in gott.', 'Affirmation: "Mina gränser är tydliga, lugna och skyddade."']
+                        },
+                        chakra: {
+                            hr: ['Čišćenje čakri', 'Tri polagana udaha kroz nos i izdah na usta dok pažnju spuštate od vrha glave do stopala.', 'Afirmacija: "Moja energija teče smireno i uravnoteženo."'],
+                            en: ['Chakra Cleansing', 'Take three slow breaths in through the nose and out through the mouth, relaxing from crown to feet.', 'Affirmation: "My energy flows calmly and in balance."'],
+                            sv: ['Chakrarenande', 'Ta tre lugna andetag in genom näsan och ut genom munnen, slappna av från hjässan till fötterna.', 'Affirmation: "Min energi flödar lugnt och i balans."']
+                        }
+                    }[currentProt][lang];
+                    card.innerHTML = `<h3 class="font-serif text-2xl text-goldLeaf-300">${protData[0]}</h3><p class="text-sm text-pearlText/85">${protData[1]}</p><p class="text-sm italic text-goldLeaf-200 border-t border-goldLeaf-500/20 pt-3">${protData[2]}</p>`;
+                }
+            }
+
+            // ==========================================
+            // ADMIN PANEL
+            // ==========================================
+            function renderAdminPanel() {
+                const records = loadRecords();
+                if (!selectedRecordId && records.length) selectedRecordId = records[0].id;
+                const list = document.getElementById('adminList');
+
+                list.innerHTML = records.map(r => `
+                    <button type="button" data-rec-id="${r.id}" class="admin-rec-btn w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${r.id === selectedRecordId ? 'border-goldLeaf-400 bg-goldLeaf-500/15' : 'border-goldLeaf-500/25 bg-indigoDeep-950/70 hover:border-goldLeaf-400/70'}">
+                        <div>
+                            <div class="text-sm font-medium text-pearlText">${r.name} <span class="text-xs text-pearlText/60">(${r.email})</span></div>
+                            <div class="text-xs text-goldLeaf-300">${r.service}</div>
+                        </div>
+                        <span class="text-[10px] px-2.5 py-1 rounded-full ${r.status === 'Poslano' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-goldLeaf-500/15 text-goldLeaf-200 border border-goldLeaf-400/40'}">${r.status}</span>
+                    </button>
+                `).join('');
+
+                const active = records.find(r => r.id === selectedRecordId) || records[0];
+                if (active) {
+                    document.getElementById('adminSelectedClient').textContent = `${active.name} (${active.email})`;
+                    document.getElementById('adminDraftTextarea').value = active.draft || '';
+                    document.getElementById('adminPreviewBody').textContent = active.draft || '';
+                    document.getElementById('adminBadge').textContent = active.status;
+                }
+
+                document.querySelectorAll('.admin-rec-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedRecordId = btn.dataset.recId;
+                        renderAdminPanel();
+                    });
+                });
+            }
+
+            // ==========================================
+            // MODALI I NARUDŽBA
+            // ==========================================
+            function updatePlanButtons() {
+                const prices = { chart15: '15 €', pdf30: '30 €', healing50: '50 €' };
+                document.querySelectorAll('.plan-btn').forEach(b => {
+                    if (b.dataset.plan === currentPlan) {
+                        b.className = 'plan-btn p-2.5 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-left transition-all';
+                    } else {
+                        b.className = 'plan-btn p-2.5 rounded-xl border border-goldLeaf-500/35 bg-indigoDeep-950/75 text-left transition-all';
+                    }
+                });
+                document.getElementById('orderSubmitBtn').textContent = `${TEXT[lang].orderConfirmPrefix} (${prices[currentPlan]})`;
+            }
+
+            function openOrderModal(plan = 'pdf30') {
+                currentPlan = plan;
+                updatePlanButtons();
+                document.getElementById('orderModal').classList.remove('hidden');
+            }
+
+            // ==========================================
+            // PRIMJENA JEZIKA
+            // ==========================================
+            function applyLanguage(newLang) {
+                lang = newLang;
+                document.documentElement.lang = lang;
+                const t = TEXT[lang];
+
+                const map = {
+                    uiSidebarTagline: t.sidebarTagline,
+                    navHome: t.navHome, navNatal: t.navNatal, navSynastry: t.navSynastry,
+                    navCarto: t.navCarto, navTarot: t.navTarot, navHealing: t.navHealing,
+                    navInquiry: t.navInquiry, navAdmin: t.navAdmin,
+                    uiSidebarPriceLabel: t.priceLabel, uiSidebarPriceValue: t.priceValue,
+                    uiHeroSubtitle: t.heroSubtitle, uiHeroPrice: t.priceValue, uiHeroOrderBtn: t.heroOrderBtn,
+                    uiNatalHeading: t.natalHeading, uiNatalIntro: t.natalIntro, btnCalcNatal: t.btnCalcNatal,
+                    uiWheelTitle: t.wheelTitle, uiPositionsTitle: t.positionsTitle,
+                    uiSynHeading: t.synHeading, uiSynIntro: t.synIntro, uiPerson1Label: t.person1, uiPerson2Label: t.person2, btnCalcSyn: t.btnCalcSyn,
+                    uiCartoHeading: t.cartoHeading, uiCartoIntro: t.cartoIntro, uiCartoOrderBtn: t.cartoOrderBtn,
+                    uiTarotHeading: t.tarotHeading, uiTarotIntro: t.tarotIntro, uiSpread1Btn: t.spread1, uiSpread3Btn: t.spread3,
+                    uiShuffleBtn: t.shuffleBtn, uiTarotOrderBtn: t.tarotOrderBtn,
+                    uiHealingHeading: t.healingHeading, uiHealingIntro: t.healingIntro, uiModeMedium: t.modeMedium, uiModeProtect: t.modeProtect, uiHealingOrderBtn: t.healingOrderBtn,
+                    uiAdminHeading: t.adminHeading, uiAdminSub: t.adminSub, uiAdminClientLabel: t.adminClientLabel, uiAdminSendBtn: t.adminSendBtn, uiAdminPreviewCaption: t.adminPreviewCaption,
+                    uiOrderModalTitle: t.orderModalTitle, uiOrderModalSub: t.orderModalSub, uiOrderImageCaption: t.orderImageCaption,
+                    uiPlan15Label: t.plan15, uiPlan30Label: t.plan30, uiPlan50Label: t.plan50,
+                    uiInquiryTitle: t.inquiryTitle, uiInquirySub: t.inquirySub, uiInquirySubmit: t.inquirySubmit,
+                    uiAuthTitle: t.authTitle, uiAuthSub: t.authSub, uiAuthSubmit: t.authSubmit
+                };
+
+                Object.entries(map).forEach(([id, val]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = val;
+                });
+
+                document.querySelectorAll('.ui-cta-pdf').forEach(el => el.textContent = t.ctaPdf);
+                document.querySelectorAll('.ui-cta-syn-pdf').forEach(el => el.textContent = t.ctaSynPdf);
+                document.querySelectorAll('.lbl-chip-natal').forEach(el => el.textContent = t.navNatal);
+                document.querySelectorAll('.lbl-chip-synastry').forEach(el => el.textContent = t.navSynastry);
+                document.querySelectorAll('.lbl-chip-carto').forEach(el => el.textContent = t.navCarto);
+                document.querySelectorAll('.lbl-chip-tarot').forEach(el => el.textContent = t.navTarot);
+                document.querySelectorAll('.lbl-chip-healing').forEach(el => el.textContent = t.navHealing);
+
+                document.querySelectorAll('.lang-btn').forEach(b => {
+                    if (b.dataset.lang === lang) {
+                        b.className = 'lang-btn flex-1 py-1.5 rounded-full transition-all bg-goldLeaf-500 text-indigoDeep-950';
+                    } else {
+                        b.className = 'lang-btn flex-1 py-1.5 rounded-full transition-all text-pearlText/80 hover:text-goldLeaf-300';
+                    }
+                });
+
+                const savedUser = localStorage.getItem(USER_KEY);
+                document.getElementById('navAuth').textContent = savedUser ? JSON.parse(savedUser).name : t.navAuth;
+
+                updatePlanButtons();
+                renderCities();
+                renderSynastry();
+                renderHealingContent();
+                drawTarotCards();
+            }
+
+            // ==========================================
+            // EVENT LISTENERI (DOMContentLoaded)
+            // ==========================================
+            document.addEventListener('DOMContentLoaded', () => {
+                // Navigacija
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.addEventListener('click', () => switchView(btn.dataset.view));
+                });
+                document.querySelectorAll('.quick-chip').forEach(btn => {
+                    btn.addEventListener('click', () => switchView(btn.dataset.quickView));
+                });
+
+                // Jezični gumbi
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+                });
+
+                // Mobilni drawer
+                document.getElementById('mobileMenuBtn').addEventListener('click', openDrawer);
+                document.getElementById('closeSidebarBtn').addEventListener('click', closeDrawer);
+                backdrop.addEventListener('click', closeDrawer);
+
+                // Forme
+                document.getElementById('natalForm').addEventListener('submit', e => {
+                    e.preventDefault();
+                    renderNatalChart();
+                });
+                document.getElementById('synastryForm').addEventListener('submit', e => {
+                    e.preventDefault();
+                    renderSynastry();
+                });
+
+                // Tarot kontrole
+                document.querySelectorAll('.spread-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentSpread = Number(btn.dataset.spread);
+                        document.querySelectorAll('.spread-btn').forEach(b => {
+                            b.className = Number(b.dataset.spread) === currentSpread
+                                ? 'spread-btn px-4 py-2 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-goldLeaf-200 text-xs font-semibold transition-all'
+                                : 'spread-btn px-4 py-2 rounded-xl border border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 text-xs font-medium transition-all';
+                        });
+                        drawTarotCards();
+                    });
+                });
+                document.getElementById('shuffleTarotBtn').addEventListener('click', drawTarotCards);
+
+                // Healing kontrole
+                document.querySelectorAll('.healing-mode-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentHealingMode = btn.dataset.healingMode;
+                        document.querySelectorAll('.healing-mode-btn').forEach(b => {
+                            b.className = b.dataset.healingMode === currentHealingMode
+                                ? 'healing-mode-btn px-4 py-2 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-goldLeaf-200 text-xs font-semibold transition-all'
+                                : 'healing-mode-btn px-4 py-2 rounded-xl border border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 text-xs font-medium transition-all';
+                        });
+                        renderHealingContent();
+                    });
+                });
+                document.querySelectorAll('.prot-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentProt = btn.dataset.prot;
+                        document.querySelectorAll('.prot-btn').forEach(b => {
+                            b.className = b.dataset.prot === currentProt
+                                ? 'prot-btn px-3.5 py-1.5 rounded-full border border-goldLeaf-400 bg-goldLeaf-500/20 text-goldLeaf-200 text-xs'
+                                : 'prot-btn px-3.5 py-1.5 rounded-full border border-goldLeaf-500/30 bg-indigoDeep-950/70 text-pearlText/80 text-xs';
+                        });
+                        renderHealingContent();
+                    });
+                });
+
+                // Order modal
+                document.getElementById('heroOrderBtn').addEventListener('click', () => openOrderModal('pdf30'));
+                document.querySelectorAll('.order-trigger').forEach(btn => {
+                    btn.addEventListener('click', () => openOrderModal(btn.dataset.orderPlan || 'pdf30'));
+                });
+                document.getElementById('closeOrderModal').addEventListener('click', () => {
+                    document.getElementById('orderModal').classList.add('hidden');
+                });
+                document.querySelectorAll('.plan-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentPlan = btn.dataset.plan;
+                        updatePlanButtons();
+                    });
+                });
+                document.querySelectorAll('.pay-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentPay = btn.dataset.pay;
+                        document.querySelectorAll('.pay-btn').forEach(b => {
+                            b.className = b.dataset.pay === currentPay
+                                ? 'pay-btn py-2 px-2 rounded-xl border border-goldLeaf-400 bg-goldLeaf-500/20 text-[11px] font-semibold text-pearlText'
+                                : 'pay-btn py-2 px-2 rounded-xl border border-goldLeaf-500/30 bg-indigoDeep-950/75 text-[11px] text-pearlText/80';
+                        });
+                    });
+                });
+                document.getElementById('orderForm').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const name = document.getElementById('orderName').value.trim();
+                    const email = document.getElementById('orderEmail').value.trim();
+                    const note = document.getElementById('orderNote').value.trim();
+                    const planNames = { chart15: 'Osobna karta (15 €)', pdf30: 'Tumačenje PDF (30 €)', healing50: 'Healing paket (50 €)' };
+                    const records = loadRecords();
+                    const newRec = {
+                        id: 'ord-' + Date.now(),
+                        type: 'order',
+                        name, email,
+                        service: `${planNames[currentPlan]} · ${currentPay.toUpperCase()}`,
+                        note,
+                        status: 'Na čekanju',
+                        draft: `Dragi/a ${name},\n\nhvala na narudžbi (${planNames[currentPlan]}). U prilogu vam šaljem vaš osobni PDF izvještaj.\n\nS ljubavlju,\nVera Oli`
+                    };
+                    records.unshift(newRec);
+                    saveRecords(records);
+                    selectedRecordId = newRec.id;
+                    document.getElementById('orderModal').classList.add('hidden');
+                    document.getElementById('orderForm').reset();
+                    showToast(TEXT[lang].toastOrderSaved);
+                });
+
+                // Inquiry modal
+                document.getElementById('openInquiryBtn').addEventListener('click', () => {
+                    closeDrawer();
+                    document.getElementById('inquiryModal').classList.remove('hidden');
+                });
+                document.getElementById('closeInquiryModal').addEventListener('click', () => {
+                    document.getElementById('inquiryModal').classList.add('hidden');
+                });
+                document.getElementById('inquiryForm').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const name = document.getElementById('inqName').value.trim();
+                    const email = document.getElementById('inqEmail').value.trim();
+                    const msg = document.getElementById('inqMessage').value.trim();
+                    const records = loadRecords();
+                    const newRec = {
+                        id: 'inq-' + Date.now(),
+                        type: 'inquiry',
+                        name, email,
+                        service: 'Upit / Pitaj Veru Oli',
+                        note: msg,
+                        status: 'Na čekanju',
+                        draft: `Dragi/a ${name},\n\nhvala na vašem pitanju: "${msg}"\n\nEvo mog osobnog osvrta:\n\nS ljubavlju,\nVera Oli`
+                    };
+                    records.unshift(newRec);
+                    saveRecords(records);
+                    selectedRecordId = newRec.id;
+                    document.getElementById('inquiryModal').classList.add('hidden');
+                    document.getElementById('inquiryForm').reset();
+                    showToast(TEXT[lang].toastInquirySaved);
+                });
+
+                // Auth modal
+                document.getElementById('openAuthBtn').addEventListener('click', () => {
+                    closeDrawer();
+                    document.getElementById('authModal').classList.remove('hidden');
+                });
+                document.getElementById('closeAuthModal').addEventListener('click', () => {
+                    document.getElementById('authModal').classList.add('hidden');
+                });
+                document.getElementById('authForm').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const user = {
+                        name: document.getElementById('authName').value.trim(),
+                        email: document.getElementById('authEmail').value.trim()
+                    };
+                    localStorage.setItem(USER_KEY, JSON.stringify(user));
+                    document.getElementById('navAuth').textContent = user.name;
+                    document.getElementById('authModal').classList.add('hidden');
+                    showToast(`${TEXT[lang].toastAuthOk} ${user.name}`);
+                });
+
+                // Admin akcije
+                document.getElementById('adminDraftTextarea').addEventListener('input', e => {
+                    document.getElementById('adminPreviewBody').textContent = e.target.value;
+                    const records = loadRecords();
+                    const rec = records.find(r => r.id === selectedRecordId);
+                    if (rec) {
+                        rec.draft = e.target.value;
+                        saveRecords(records);
+                    }
+                });
+                document.getElementById('adminConfirmSendBtn').addEventListener('click', () => {
+                    const records = loadRecords();
+                    const rec = records.find(r => r.id === selectedRecordId);
+                    if (rec) {
+                        rec.status = 'Poslano';
+                        rec.draft = document.getElementById('adminDraftTextarea').value;
+                        saveRecords(records);
+                        renderAdminPanel();
+                        showToast(TEXT[lang].toastEmailSent);
+                    }
+                });
+
+                // Početni prikaz
+                applyLanguage('hr');
+                renderNatalChart();
+                switchView('home');
+            });
+        })();
+    </script>
+</body>
+</html>
